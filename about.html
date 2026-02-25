@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoNav Systems — About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #1a1f2e;
+            line-height: 1.5;
+        }
+
+        /* Modern Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #10b981;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            z-index: 1001;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        .nav-links a.active {
+            color: #10b981;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #10b981;
+            border-radius: 2px;
+        }
+
+        .nav-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+            z-index: 1001;
+        }
+
+        .nav-btn:hover {
+            background: #0f9f6e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #10b981;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.2s;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            padding: 6rem 2rem 2rem;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #1a1f2e;
+            font-size: 1.5rem;
+            font-weight: 500;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eef2f6;
+            transition: color 0.2s;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            color: #10b981;
+        }
+
+        .mobile-menu .mobile-menu-btn-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #10b981;
+            cursor: pointer;
+        }
+
+        .mobile-menu-footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .mobile-menu-footer .nav-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Modern Hero */
+        .hero {
+            padding: 5rem 0 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #0b1a2e;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+        }
+
+        .hero h1 span {
+            color: #10b981;
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(16, 185, 129, 0.2);
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #5a6878;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7b8a9b;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+        }
+
+        /* Story Section */
+        .story {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 5rem 0;
+        }
+
+        .story-content h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .story-content p {
+            color: #5a6878;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .story-highlight {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 4px solid #10b981;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .story-highlight p {
+            margin-bottom: 0;
+            font-style: italic;
+            color: #334155;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.2);
+        }
+
+        .story-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #10b981;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Mission Grid */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .mission-item {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mission-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 45px -10px rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .mission-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #10b981;
+            font-size: 1.8rem;
+        }
+
+        .mission-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 0.8rem;
+        }
+
+        .mission-item p {
+            color: #5a6878;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .values-list {
+            list-style: none;
+        }
+
+        .values-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #475569;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .values-list li i {
+            color: #10b981;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            padding: 5rem 0;
+        }
+
+        .timeline h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .timeline-grid::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981 0%, #e2e8f0 100%);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: #7b8a9b;
+        }
+
+        /* Team */
+        .team {
+            padding: 4rem 0;
+            background: white;
+            border-radius: 50px;
+            margin: 2rem 0;
+        }
+
+        .team h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .team-card {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-image {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #10b981;
+            padding: 3px;
+            background: white;
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.3);
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .team-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-card p {
+            color: #7b8a9b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .team-social a {
+            width: 34px;
+            height: 34px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .team-social a:hover {
+            background: #10b981;
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact-modern {
+            background: #0b1a2e;
+            border-radius: 40px;
+            padding: 4rem;
+            margin: 4rem 0;
+            color: white;
+        }
+
+        .contact-modern h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .contact-modern > p {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-modern-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+        }
+
+        .contact-info-modern {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-method:last-child {
+            border-bottom: none;
+        }
+
+        .contact-method i {
+            width: 45px;
+            height: 45px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+
+        .contact-method h4 {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-method a,
+        .contact-method span {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .contact-method a:hover {
+            color: #10b981;
+        }
+
+        .form-modern {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-modern .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-modern input,
+        .form-modern select,
+        .form-modern textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .form-modern input::placeholder,
+        .form-modern textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-modern input:focus,
+        .form-modern select:focus,
+        .form-modern textarea:focus {
+            outline: none;
+            border-color: #10b981;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-modern select option {
+            background: #0b1a2e;
+            color: white;
+        }
+
+        .btn-modern {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-modern:hover {
+            background: #0f9f6e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Map */
+        .map-modern {
+            height: 350px;
+            background: #e2e8f0;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-overlay i {
+            color: #10b981;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-modern {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #7b8a9b;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #4a5568;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #10b981;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-social a {
+            color: #7b8a9b;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: #10b981;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid,
+            .timeline-grid,
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline-grid::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .story,
+            .mission-grid,
+            .contact-modern-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-modern {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .form-modern .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-modern {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-car"></i>
+                <span>Econav</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#fleet-benefits">Fleet Benefits</a>
+                <a href="#">Contact</a>
+            </div>
+            <button class="nav-btn">Get started</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-btn-close" id="mobileMenuClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="indext.html#features">Features</a>
+        <a href="index.html#fleet-benefits">Fleet Benefits</a>
+        <a href="#contact">Contact</a>
+        <div class="mobile-menu-footer">
+            <button class="nav-btn">Get started</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <!-- Modern Hero -->
+            <div class="hero">
+                <div class="hero-badge">✦ About EcoNav</div>
+                <h1>Building the <span>smartest</span> routing platform for electric fleets</h1>
+                <p>We're on a mission to make sustainable transportation the default choice for businesses worldwide.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            
+
+            <!-- Story -->
+            <div class="story">
+                <div class="story-content">
+                    <h2>From a research lab to global impact</h2>
+                    <p>EcoNav started in 2021 when a group of AI researchers and EV enthusiasts at Stanford noticed a gap: navigation apps were built for gas cars, not electric vehicles. Battery range, charging infrastructure, and energy efficiency required a completely new approach.</p>
+                    <p>Today, we help over 500 fleets across 15 countries drive smarter, save energy, and reduce emissions. Our platform processes millions of data points in real-time to deliver the most efficient routes possible.</p>
+                    <div class="story-highlight">
+                        <p>"We're not just building a navigation app. We're building the operating system for sustainable transportation."</p>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <img src="Img/1 (2).jpg" alt="EcoNav team">
+                </div>
+            </div>
+
+            <!-- Mission Grid -->
+            <div class="mission-grid">
+                <div class="mission-item">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Mission</h3>
+                    <p>Accelerate the transition to electric mobility through intelligent routing that maximizes efficiency and minimizes environmental impact.</p>
+                </div>
+                <div class="mission-item">
+                    <div class="mission-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Vision</h3>
+                    <p>A world where every vehicle operates at peak efficiency, guided by smart technology that benefits both business and the planet.</p>
+                </div>
+                <div class="mission-item">
+                    <div class="mission-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Values</h3>
+                    <ul class="values-list">
+                        <li><i class="fas fa-check"></i> Sustainability first</li>
+                        <li><i class="fas fa-check"></i> Innovation always</li>
+                        <li><i class="fas fa-check"></i> Customer success</li>
+                        <li><i class="fas fa-check"></i> Radical transparency</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <h2>Our journey</h2>
+                <div class="timeline-grid">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">Company founded</div>
+                        <div class="timeline-desc">Started at Stanford University as a research project</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-title">First 100 fleets</div>
+                        <div class="timeline-desc">Reached 100 fleet clients in California</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-title">International expansion</div>
+                        <div class="timeline-desc">Expanded to 15 countries across Europe and Asia</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-title">50M miles optimized</div>
+                        <div class="timeline-desc">Saved 10,000+ tons of CO₂ emissions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team -->
+            
+
+            <!-- Modern Contact -->
+            <div class="contact-modern">
+                <h2>Get in touch</h2>
+                <p>Ready to optimize your fleet? Let's talk.</p>
+                
+                <div class="contact-modern-grid">
+                    <div class="contact-info-modern">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:hello@econav.ai">hello@econav.ai</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+1">+1</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-pin"></i>
+                            <div>
+                                <h4>Office</h4>
+                                <span>S</span>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Hours</h4>
+                                <span>Mon-Fri, 9am-6pm PST</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="form-modern">
+                        <div class="form-row">
+                            <input type="text" placeholder="First name">
+                            <input type="text" placeholder="Last name">
+                        </div>
+                        <input type="email" placeholder="Email address">
+                        <select>
+                            <option>Fleet size</option>
+                            <option>1-10 vehicles</option>
+                            <option>11-50 vehicles</option>
+                            <option>51-200 vehicles</option>
+                            <option>200+ vehicles</option>
+                        </select>
+                        <textarea rows="3" placeholder="How can we help?"></textarea>
+                        <button class="btn-modern">Send message →</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modern Map -->
+            <!--<div class="map-modern">
+                <div class="map-overlay">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>San Francisco HQ</span>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086567890123!2d-122.419415484681!3d37.774929279759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c4d8d6b1b%3A0x1b8c9c8c8c8c8c8c!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>-->
+        </div>
+    </main>
+
+    <!-- Modern Footer -->
+    <footer>
+        <div class="footer-modern">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>econav</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Features</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+                <a href="#">Privacy</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; color: #94a3b8; font-size: 0.8rem;">
+            © 2024 EcoNav Systems — Drive clean, think ahead.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
